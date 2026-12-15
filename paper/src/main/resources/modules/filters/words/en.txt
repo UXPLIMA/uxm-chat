@@ -1,0 +1,15 @@
+# One word per line, lower case. Lines starting with # are skipped.
+fuck
+fucking
+shit
+bitch
+bastard
+asshole
+dick
+cunt
+whore
+slut
+motherfucker
+retard
+faggot
+nigger

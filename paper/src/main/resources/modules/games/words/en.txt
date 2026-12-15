@@ -1,0 +1,11 @@
+# Words for the chat games in English, one per line. Lines starting with # are skipped.
+diamond
+creeper
+redstone
+enchant
+village
+nether
+obsidian
+beacon
+skeleton
+emerald

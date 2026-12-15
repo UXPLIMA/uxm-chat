@@ -1,0 +1,11 @@
+# Mots pour les jeux du chat en français, un par ligne. Les lignes qui commencent par # sont ignorées.
+diamant
+épée
+pioche
+émeraude
+villageois
+dragon
+torche
+araignée
+hache
+bouclier

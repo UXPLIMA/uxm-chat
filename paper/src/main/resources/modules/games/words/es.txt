@@ -1,0 +1,11 @@
+# Palabras para los juegos del chat en español, una por línea. Las líneas que empiezan por # se saltan.
+diamante
+espada
+pico
+esmeralda
+aldeano
+dragón
+antorcha
+araña
+hacha
+escudo

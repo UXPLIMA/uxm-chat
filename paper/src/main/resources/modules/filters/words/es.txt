@@ -1,0 +1,15 @@
+# Una palabra por línea, en minúsculas. Las líneas que empiezan por # se saltan.
+puta
+puto
+mierda
+cabrón
+cabron
+gilipollas
+pendejo
+coño
+joder
+hijoputa
+maricón
+zorra
+verga
+culero

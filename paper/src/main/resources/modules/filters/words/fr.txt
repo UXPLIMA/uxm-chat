@@ -1,0 +1,15 @@
+# Un mot par ligne, en minuscules. Les lignes qui commencent par # sont ignorées.
+merde
+putain
+pute
+connard
+connasse
+salope
+enculé
+encule
+bâtard
+batard
+niquer
+ntm
+fdp
+pédé

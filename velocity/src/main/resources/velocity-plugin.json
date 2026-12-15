@@ -1,0 +1,9 @@
+{
+  "id": "uxmchat",
+  "name": "uxmChat",
+  "version": "${version}",
+  "description": "The network broker and proxy events for uxmChat.",
+  "authors": ["UXPLIMA"],
+  "dependencies": [],
+  "main": "com.uxplima.chat.velocity.UxmChatVelocity"
+}

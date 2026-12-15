@@ -1,0 +1,11 @@
+# Palavras para os jogos do chat em português, uma por linha. Linhas que começam com # são puladas.
+diamante
+espada
+picareta
+esmeralda
+aldeão
+dragão
+tocha
+aranha
+machado
+escudo

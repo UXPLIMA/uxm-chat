@@ -1,0 +1,16 @@
+name: uxmChat-Discord
+version: '${version}'
+main: com.uxplima.chat.discord.DiscordPlugin
+loader: com.uxplima.chat.discord.DiscordLoader
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'Joins uxmChat channels to Discord, posts server events and staff actions, and lists who is online.'
+website: 'https://uxplima.com'
+folia-supported: true
+
+dependencies:
+  server:
+    uxmChat:
+      load: BEFORE
+      required: true
+      join-classpath: true

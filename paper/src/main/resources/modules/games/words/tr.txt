@@ -1,0 +1,11 @@
+# Sohbet oyunlarının Türkçe kelimeleri, satır başına bir tane. # ile başlayan satırlar okunmaz.
+elmas
+kılıç
+kazma
+zümrüt
+köylü
+ejderha
+meşale
+örümcek
+balta
+kalkan

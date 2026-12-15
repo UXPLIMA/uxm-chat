@@ -1,0 +1,472 @@
+name: uxmChat
+version: '${version}'
+main: com.uxplima.chat.bootstrap.ChatPlugin
+loader: com.uxplima.chat.bootstrap.ChatLoader
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'Channels, formats, private messages, filters, tags, chat colours and more, on one server or a whole network.'
+website: 'https://uxplima.com'
+
+folia-supported: true
+
+dependencies:
+  server:
+    LuckPerms:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    floodgate:
+      load: BEFORE
+      required: false
+    Geyser-Spigot:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    PlayerPoints:
+      load: BEFORE
+      required: false
+    Treasury:
+      load: BEFORE
+      required: false
+    AuthMe:
+      load: BEFORE
+      required: false
+    nLogin:
+      load: BEFORE
+      required: false
+    LibreLogin:
+      load: BEFORE
+      required: false
+    uxmEssentials:
+      load: BEFORE
+      required: false
+    LiteBans:
+      load: BEFORE
+      required: false
+    LibertyBans:
+      load: BEFORE
+      required: false
+    AdvancedBan:
+      load: BEFORE
+      required: false
+    Essentials:
+      load: BEFORE
+      required: false
+
+permissions:
+  uxmchat.language:
+    description: 'Choose the language you read this plugin in'
+    default: true
+  uxmchat.settings:
+    description: 'Open your chat settings'
+    default: true
+  uxmchat.channel.use:
+    description: 'Switch, join and leave channels'
+    default: true
+  uxmchat.msg:
+    description: 'Send private messages and reply'
+    default: true
+  uxmchat.msg.conversation:
+    description: 'Talk to one player with every line you type'
+    default: true
+  uxmchat.ignore:
+    description: 'Ignore players'
+    default: true
+  uxmchat.friend:
+    description: 'Keep a friends list'
+    default: true
+  uxmchat.mail:
+    description: 'Read your letters'
+    default: true
+  uxmchat.mail.send:
+    description: 'Leave a letter for a player'
+    default: true
+  uxmchat.quickreply:
+    description: 'Save quick replies'
+    default: true
+  uxmchat.quote:
+    description: 'Answer a line with a quote'
+    default: true
+  uxmchat.recent:
+    description: 'Open the recent lines window'
+    default: true
+  uxmchat.rules:
+    description: 'Read and accept the rules'
+    default: true
+  uxmchat.snapshot.view:
+    description: 'Open inventory snapshots from chat'
+    default: true
+  uxmchat.emoji:
+    description: 'Use emoji and the emoji window'
+    default: true
+  uxmchat.colour:
+    description: 'Pick a chat colour'
+    default: true
+  uxmchat.tag:
+    description: 'Wear tags you hold'
+    default: true
+  uxmchat.tag.buy:
+    description: 'Buy tags'
+    default: true
+  uxmchat.tag.make:
+    description: 'Make a tag of your own, which staff approve'
+    default: true
+  uxmchat.me:
+    description: 'Use /me'
+    default: true
+  uxmchat.vote:
+    description: 'Vote in polls'
+    default: true
+  uxmchat.helpop:
+    description: 'Ask the staff'
+    default: true
+  uxmchat.chatgame:
+    description: 'Answer chat games and read the winners'
+    default: true
+  uxmchat.stafflist:
+    description: 'See which staff are online'
+    default: true
+  uxmchat.clearchat.self:
+    description: 'Clear your own chat'
+    default: true
+  uxmchat.command.report:
+    description: 'Run the /report custom command'
+    default: true
+  uxmchat.token.item:
+    description: 'Show the held item with [item]'
+    default: true
+  uxmchat.token.inv:
+    description: 'Show your inventory with [inv]'
+    default: true
+  uxmchat.token.ender:
+    description: 'Show your ender chest with [ender]'
+    default: true
+  uxmchat.token.shulker:
+    description: 'Show the held shulker box with [shulker]'
+    default: true
+  uxmchat.token.pos:
+    description: 'Show your position with [pos]'
+    default: true
+  uxmchat.token.money:
+    description: 'Show your balance with [money]'
+    default: true
+  uxmchat.colour.preset.white:
+    description: 'The white chat colour'
+    default: true
+  uxmchat.colour.preset.cherry:
+    description: 'The cherry chat colour'
+    default: true
+  uxmchat.colour.preset.tangerine:
+    description: 'The tangerine chat colour'
+    default: true
+  uxmchat.colour.preset.lemon:
+    description: 'The lemon chat colour'
+    default: true
+  uxmchat.colour.preset.lime:
+    description: 'The lime chat colour'
+    default: true
+  uxmchat.colour.preset.aqua:
+    description: 'The aqua chat colour'
+    default: true
+  uxmchat.colour.preset.azure:
+    description: 'The azure chat colour'
+    default: true
+  uxmchat.colour.preset.grape:
+    description: 'The grape chat colour'
+    default: true
+  uxmchat.colour.preset.bubblegum:
+    description: 'The bubblegum chat colour'
+    default: true
+
+  uxmchat.colour.preset.sunset:
+    description: 'The sunset gradient'
+    default: op
+  uxmchat.colour.preset.ocean:
+    description: 'The ocean gradient'
+    default: op
+  uxmchat.colour.preset.rainbow:
+    description: 'The rainbow colour'
+    default: op
+  uxmchat.colour.preset.candy:
+    description: 'The candy colour'
+    default: op
+  uxmchat.colour.preset.confetti:
+    description: 'The confetti colour'
+    default: op
+  uxmchat.colour.hex:
+    description: 'Type any #rrggbb chat colour'
+    default: op
+  uxmchat.colour.named:
+    description: 'Use any named chat colour'
+    default: op
+  uxmchat.colour.style.bold:
+    description: 'Bold chat words'
+    default: op
+  uxmchat.colour.style.italic:
+    description: 'Italic chat words'
+    default: op
+  uxmchat.colour.style.underlined:
+    description: 'Underlined chat words'
+    default: op
+  uxmchat.colour.style.strikethrough:
+    description: 'Struck chat words'
+    default: op
+  uxmchat.colour.style.obfuscated:
+    description: 'Scrambled chat words'
+    default: op
+  uxmchat.format.colour:
+    description: 'Write &-colour codes in chat'
+    default: op
+  uxmchat.format.hex:
+    description: 'Write hex colours in chat'
+    default: op
+  uxmchat.format.decoration:
+    description: 'Write bold, italic and the other decorations in chat'
+    default: op
+  uxmchat.format.magic:
+    description: 'Write obfuscated text in chat'
+    default: op
+  uxmchat.mention.here:
+    description: 'Use @here'
+    default: op
+  uxmchat.mention.everyone:
+    description: 'Use @everyone'
+    default: op
+  uxmchat.emoji.faces:
+    description: 'The face emoji'
+    default: op
+  uxmchat.emoji.seasonal:
+    description: 'The seasonal emoji'
+    default: op
+  uxmchat.nick:
+    description: 'Choose a nickname'
+    default: op
+  uxmchat.nick.others:
+    description: 'Set another player''s nickname'
+    default: op
+  uxmchat.nick.realname:
+    description: 'Find who goes by a nickname'
+    default: op
+  uxmchat.channel.staff:
+    description: 'Speak in and hear the staff channel'
+    default: op
+  uxmchat.channel.lock:
+    description: 'Lock and unlock channels'
+    default: op
+  uxmchat.channel.slowmode:
+    description: 'Set a channel''s slowmode'
+    default: op
+  uxmchat.channel.force:
+    description: 'Move a player into a channel'
+    default: op
+  uxmchat.channel.kick:
+    description: 'Take a player out of a channel'
+    default: op
+  uxmchat.staff:
+    description: 'Count as staff: staff notices, the staff list, network moves'
+    default: op
+  uxmchat.staff.listen:
+    description: 'Hear channels that staff listen to without joining'
+    default: op
+  uxmchat.staff.filter:
+    description: 'Be told about every filter catch'
+    default: op
+  uxmchat.staff.helpop:
+    description: 'Read helpop questions'
+    default: op
+  uxmchat.staff.mute:
+    description: 'Be told about mutes'
+    default: op
+  uxmchat.staff.tags:
+    description: 'Be told about tags waiting for approval'
+    default: op
+  uxmchat.staff.delete:
+    description: 'Remove a line for everyone'
+    default: op
+  uxmchat.stafflist.vanished:
+    description: 'See vanished staff in the staff list and their moves'
+    default: op
+  uxmchat.see-vanished:
+    description: 'See and message vanished players'
+    default: op
+  uxmchat.unignorable:
+    description: 'Never be ignored'
+    default: op
+  uxmchat.mute:
+    description: 'Mute and unmute players'
+    default: op
+  uxmchat.broadcast:
+    description: 'Broadcast to every server'
+    default: op
+  uxmchat.bossbar:
+    description: 'Show a boss bar to players'
+    default: op
+  uxmchat.clearchat:
+    description: 'Clear the chat'
+    default: op
+  uxmchat.chatlock:
+    description: 'Close and open the chat'
+    default: op
+  uxmchat.chatlog:
+    description: 'Read the chat log'
+    default: op
+  uxmchat.audit:
+    description: 'Read the staff action log'
+    default: op
+  uxmchat.poll:
+    description: 'Start and end polls'
+    default: op
+  uxmchat.macro:
+    description: 'Say staff macros'
+    default: op
+  uxmchat.chatgame.start:
+    description: 'Start a chat game round'
+    default: op
+  uxmchat.tag.give:
+    description: 'Give, take, approve and turn down tags'
+    default: op
+  uxmchat.spy.pm:
+    description: 'Read copies of private messages'
+    default: op
+  uxmchat.spy.command:
+    description: 'Read copies of commands'
+    default: op
+  uxmchat.spy.surface:
+    description: 'Read copies of signs, books and item names'
+    default: op
+  uxmchat.editor.channels:
+    description: 'Edit channels in game'
+    default: op
+  uxmchat.editor.tags:
+    description: 'Edit tags in game'
+    default: op
+  uxmchat.editor.announcements:
+    description: 'Edit announcements in game'
+    default: op
+  uxmchat.editor.actions:
+    description: 'Edit tag action lines, which can run console commands'
+    default: op
+  uxmchat.bypass.filter:
+    description: 'Pass every filter'
+    default: op
+  uxmchat.bypass.slowmode:
+    description: 'Pass every slowmode'
+    default: op
+  uxmchat.bypass.length:
+    description: 'Write lines over the length limit'
+    default: op
+  uxmchat.bypass.rules:
+    description: 'Chat without accepting the rules'
+    default: op
+  uxmchat.bypass.channel-lock:
+    description: 'Speak in locked channels'
+    default: op
+  uxmchat.bypass.lock:
+    description: 'Speak while the chat is closed'
+    default: op
+  uxmchat.bypass.clear:
+    description: 'Keep your chat when it is cleared'
+    default: op
+  uxmchat.bypass.ai:
+    description: 'Skip the AI review'
+    default: op
+  uxmchat.bypass.mail-cap:
+    description: 'Send to a full inbox'
+    default: op
+  uxmchat.bypass.pm-cooldown:
+    description: 'Send private messages without waiting'
+    default: op
+  uxmchat.bypass.pm-toggle:
+    description: 'Message players who turned messages off'
+    default: op
+  uxmchat.admin.doctor:
+    description: 'Ask how this plugin is'
+    default: op
+  uxmchat.admin.version:
+    description: 'Read the version this server runs'
+    default: op
+  uxmchat.admin.reload:
+    description: 'Read the configuration again'
+    default: op
+  uxmchat.admin.language:
+    description: 'Set or clear the language another player reads'
+    default: op
+  uxmchat.admin.*:
+    description: 'Everything staff and operators do with this plugin'
+    default: op
+    children:
+      uxmchat.colour.preset.sunset: true
+      uxmchat.colour.preset.ocean: true
+      uxmchat.colour.preset.rainbow: true
+      uxmchat.colour.preset.candy: true
+      uxmchat.colour.preset.confetti: true
+      uxmchat.colour.hex: true
+      uxmchat.colour.named: true
+      uxmchat.colour.style.bold: true
+      uxmchat.colour.style.italic: true
+      uxmchat.colour.style.underlined: true
+      uxmchat.colour.style.strikethrough: true
+      uxmchat.colour.style.obfuscated: true
+      uxmchat.format.colour: true
+      uxmchat.format.hex: true
+      uxmchat.format.decoration: true
+      uxmchat.format.magic: true
+      uxmchat.mention.here: true
+      uxmchat.mention.everyone: true
+      uxmchat.emoji.faces: true
+      uxmchat.emoji.seasonal: true
+      uxmchat.nick: true
+      uxmchat.nick.others: true
+      uxmchat.nick.realname: true
+      uxmchat.channel.staff: true
+      uxmchat.channel.lock: true
+      uxmchat.channel.slowmode: true
+      uxmchat.channel.force: true
+      uxmchat.channel.kick: true
+      uxmchat.staff: true
+      uxmchat.staff.listen: true
+      uxmchat.staff.filter: true
+      uxmchat.staff.helpop: true
+      uxmchat.staff.mute: true
+      uxmchat.staff.tags: true
+      uxmchat.staff.delete: true
+      uxmchat.stafflist.vanished: true
+      uxmchat.see-vanished: true
+      uxmchat.unignorable: true
+      uxmchat.mute: true
+      uxmchat.broadcast: true
+      uxmchat.bossbar: true
+      uxmchat.clearchat: true
+      uxmchat.chatlock: true
+      uxmchat.chatlog: true
+      uxmchat.audit: true
+      uxmchat.poll: true
+      uxmchat.macro: true
+      uxmchat.chatgame.start: true
+      uxmchat.tag.give: true
+      uxmchat.spy.pm: true
+      uxmchat.spy.command: true
+      uxmchat.spy.surface: true
+      uxmchat.editor.channels: true
+      uxmchat.editor.tags: true
+      uxmchat.editor.announcements: true
+      uxmchat.editor.actions: true
+      uxmchat.bypass.filter: true
+      uxmchat.bypass.slowmode: true
+      uxmchat.bypass.length: true
+      uxmchat.bypass.rules: true
+      uxmchat.bypass.channel-lock: true
+      uxmchat.bypass.lock: true
+      uxmchat.bypass.clear: true
+      uxmchat.bypass.ai: true
+      uxmchat.bypass.mail-cap: true
+      uxmchat.bypass.pm-cooldown: true
+      uxmchat.bypass.pm-toggle: true
+      uxmchat.admin.doctor: true
+      uxmchat.admin.version: true
+      uxmchat.admin.reload: true
+      uxmchat.admin.language: true
