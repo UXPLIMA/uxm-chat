@@ -19,6 +19,7 @@ import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
 import com.velocitypowered.api.proxy.server.RegisteredServer;
 import io.lettuce.core.RedisClient;
+import org.bstats.velocity.Metrics;
 import org.slf4j.Logger;
 
 @Plugin(
@@ -27,20 +28,25 @@ import org.slf4j.Logger;
         authors = {"UXPLIMA"})
 public final class UxmChatVelocity {
 
+    private static final int METRICS_ID = 36278;
+
     private final ProxyServer proxy;
     private final Logger logger;
     private final Path folder;
+    private final Metrics.Factory metrics;
     private Optional<AutoCloseable> network = Optional.empty();
 
     @Inject
-    public UxmChatVelocity(ProxyServer proxy, Logger logger, @DataDirectory Path folder) {
+    public UxmChatVelocity(ProxyServer proxy, Logger logger, @DataDirectory Path folder, Metrics.Factory metrics) {
         this.proxy = Objects.requireNonNull(proxy, "proxy");
         this.logger = Objects.requireNonNull(logger, "logger");
         this.folder = Objects.requireNonNull(folder, "folder");
+        this.metrics = Objects.requireNonNull(metrics, "metrics");
     }
 
     @Subscribe
     public void onInitialize(ProxyInitializeEvent event) {
+        metrics.make(this, METRICS_ID);
         ProxySettings settings;
         try {
             settings = ProxySettings.load(folder);

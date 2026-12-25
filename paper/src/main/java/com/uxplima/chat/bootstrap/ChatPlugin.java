@@ -7,7 +7,7 @@ import org.jspecify.annotations.Nullable;
 
 public class ChatPlugin extends JavaPlugin {
 
-    private static final int METRICS_ID = 0;
+    private static final int METRICS_ID = 36272;
 
     private @Nullable PluginModule module;
 
