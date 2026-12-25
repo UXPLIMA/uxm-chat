@@ -18,7 +18,10 @@ import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 
-@FromConfig(value = SnapshotCommand.KEY, fallbackName = "chatsnapshot", description = "Look inside a snapshot")
+@FromConfig(
+        value = SnapshotCommand.KEY,
+        fallbackName = "chatsnapshot",
+        description = "Open an item or inventory shown in chat")
 public final class SnapshotCommand {
 
     public static final String KEY = "snapshot";

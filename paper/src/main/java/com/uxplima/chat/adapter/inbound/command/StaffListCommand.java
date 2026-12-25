@@ -17,7 +17,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = StaffListCommand.KEY, fallbackName = "stafflist", description = "Staff online on the network")
+@FromConfig(value = StaffListCommand.KEY, fallbackName = "stafflist", description = "List the staff who are online")
 public final class StaffListCommand {
 
     public static final String KEY = "staff-list";

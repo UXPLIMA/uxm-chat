@@ -18,7 +18,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 
-@FromConfig(value = IgnoreCommand.KEY, fallbackName = "ignore", description = "Stop hearing a player")
+@FromConfig(value = IgnoreCommand.KEY, fallbackName = "ignore", description = "Ignore a player")
 public final class IgnoreCommand {
 
     public static final String KEY = "ignore";
@@ -55,7 +55,7 @@ public final class IgnoreCommand {
         scheduler.async(() -> replies.send(me, ignores.ignore(chatter, target, chosen)));
     }
 
-    @FromConfig(value = "remove", fallbackName = "remove", description = "Hear a player again")
+    @FromConfig(value = "remove", fallbackName = "remove", description = "Stop ignoring a player")
     @Permission(Permissions.IGNORE)
     @PlayerOnly
     public void remove(Sender sender, @Arg("player") String target) {
@@ -64,7 +64,7 @@ public final class IgnoreCommand {
         scheduler.async(() -> replies.send(me, ignores.unignore(chatter, target)));
     }
 
-    @FromConfig(value = "list", fallbackName = "list", description = "Everyone you ignore")
+    @FromConfig(value = "list", fallbackName = "list", description = "List the players you ignore")
     @Permission(Permissions.IGNORE)
     @PlayerOnly
     public void list(Sender sender) {

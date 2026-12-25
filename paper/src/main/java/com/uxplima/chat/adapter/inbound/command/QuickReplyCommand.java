@@ -15,7 +15,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 
-@FromConfig(value = QuickReplyCommand.KEY, fallbackName = "quickreply", description = "Saved replies")
+@FromConfig(value = QuickReplyCommand.KEY, fallbackName = "quickreply", description = "Send a quick reply")
 public final class QuickReplyCommand {
 
     public static final String KEY = "quickreply";
@@ -41,7 +41,7 @@ public final class QuickReplyCommand {
         scheduler.async(() -> quick.use(chatter, slot).ifPresent(reply -> replies.send(me, reply)));
     }
 
-    @FromConfig(value = "add", fallbackName = "add", description = "Save a reply")
+    @FromConfig(value = "add", fallbackName = "add", description = "Save a quick reply")
     @Permission(Permissions.QUICKREPLY)
     @PlayerOnly
     public void add(Sender sender, @Arg(value = "message", greedy = true) String text) {
@@ -49,7 +49,7 @@ public final class QuickReplyCommand {
         replies.send(me, quick.add(players.of(me), text));
     }
 
-    @FromConfig(value = "remove", fallbackName = "remove", description = "Forget a saved reply")
+    @FromConfig(value = "remove", fallbackName = "remove", description = "Delete a quick reply")
     @Permission(Permissions.QUICKREPLY)
     @PlayerOnly
     public void remove(Sender sender, @Arg(value = "slot", min = 1) int slot) {
@@ -57,7 +57,7 @@ public final class QuickReplyCommand {
         replies.send(me, quick.remove(players.of(me), slot));
     }
 
-    @FromConfig(value = "list", fallbackName = "list", description = "Your saved replies")
+    @FromConfig(value = "list", fallbackName = "list", description = "List your quick replies")
     @Permission(Permissions.QUICKREPLY)
     @PlayerOnly
     public void list(Sender sender) {

@@ -19,7 +19,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 import com.uxplima.uxmlib.text.Text;
 
-@FromConfig(value = NickCommand.KEY, fallbackName = "nick", description = "Choose the name you go by in chat")
+@FromConfig(value = NickCommand.KEY, fallbackName = "nick", description = "Choose your nick")
 public final class NickCommand {
 
     public static final String KEY = "nick";
@@ -45,7 +45,7 @@ public final class NickCommand {
         scheduler.async(() -> replies.send(me, nicks.set(chatter, me.getUniqueId(), me.getName(), nick)));
     }
 
-    @FromConfig(value = "off", fallbackName = "off", description = "Go by your own name again")
+    @FromConfig(value = "off", fallbackName = "off", description = "Remove your nick")
     @Permission(Permissions.NICK)
     @PlayerOnly
     public void off(Sender sender) {
@@ -69,7 +69,7 @@ public final class NickCommand {
                 me, nicks.set(chatter, target.get().id(), target.get().name(), nick)));
     }
 
-    @FromConfig(value = "realname", fallbackName = "realname", description = "Who goes by a nick")
+    @FromConfig(value = "realname", fallbackName = "realname", description = "See who is behind a nick")
     @Permission(Permissions.NICK_REALNAME)
     public void realName(Sender sender, @Arg("nick") String nick) {
         replies.send(sender.bukkit(), nicks.realName(nick));

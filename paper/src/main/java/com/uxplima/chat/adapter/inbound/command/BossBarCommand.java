@@ -22,7 +22,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 import com.uxplima.uxmlib.text.Text;
 
-@FromConfig(value = BossBarCommand.KEY, fallbackName = "bossbar", description = "Show a bar to players")
+@FromConfig(value = BossBarCommand.KEY, fallbackName = "bossbar", description = "Show a boss bar to players")
 public final class BossBarCommand {
 
     public static final String KEY = "bossbar";

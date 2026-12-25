@@ -14,7 +14,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 
-@FromConfig(value = HelpOpCommand.KEY, fallbackName = "helpop", description = "Ask the staff")
+@FromConfig(value = HelpOpCommand.KEY, fallbackName = "helpop", description = "Ask the staff for help")
 public final class HelpOpCommand {
 
     public static final String KEY = "helpop";

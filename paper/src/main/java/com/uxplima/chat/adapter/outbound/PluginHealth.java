@@ -3,6 +3,7 @@ package com.uxplima.chat.adapter.outbound;
 import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
+import com.uxplima.chat.application.message.Keys;
 import com.uxplima.uxmlib.health.HealthCheck;
 import com.uxplima.uxmlib.health.HealthResult;
 
@@ -14,8 +15,8 @@ public final class PluginHealth {
         return check("content", () -> {
             int count = read.getAsInt();
             return count == 0
-                    ? HealthResult.fail("nothing was read: a plugin with nothing configured does nothing")
-                    : HealthResult.ok(count + " read");
+                    ? HealthResult.fail(Keys.DOCTOR_CONTENT_NONE)
+                    : HealthResult.ok(Keys.DOCTOR_CONTENT_READ, "count", count);
         });
     }
 

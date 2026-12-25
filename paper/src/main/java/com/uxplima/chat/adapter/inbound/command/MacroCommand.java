@@ -21,7 +21,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.text.Text;
 
-@FromConfig(value = MacroCommand.KEY, fallbackName = "macro", description = "Say a saved staff line")
+@FromConfig(value = MacroCommand.KEY, fallbackName = "macro", description = "Send a saved staff message")
 public final class MacroCommand {
 
     public static final String KEY = "macro";

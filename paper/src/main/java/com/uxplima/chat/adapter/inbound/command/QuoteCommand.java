@@ -17,7 +17,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 
-@FromConfig(value = QuoteCommand.KEY, fallbackName = "quote", description = "Answer a line with a quote")
+@FromConfig(value = QuoteCommand.KEY, fallbackName = "quote", description = "Quote a message and answer it")
 public final class QuoteCommand {
 
     public static final String KEY = "quote";

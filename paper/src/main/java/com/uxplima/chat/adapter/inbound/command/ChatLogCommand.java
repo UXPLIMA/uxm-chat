@@ -32,7 +32,7 @@ public final class ChatLogCommand {
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
     }
 
-    @FromConfig(value = "player", fallbackName = "player", description = "What one player said")
+    @FromConfig(value = "player", fallbackName = "player", description = "Read what a player said")
     @Permission(Permissions.CHATLOG)
     public void player(
             Sender sender,
@@ -46,14 +46,14 @@ public final class ChatLogCommand {
                                 .send(sender.bukkit(), ChatKeys.PLAYER_UNKNOWN, Text.placeholder("input", name))));
     }
 
-    @FromConfig(value = "search", fallbackName = "search", description = "Lines that hold some words")
+    @FromConfig(value = "search", fallbackName = "search", description = "Search the chat log for words")
     @Permission(Permissions.CHATLOG)
     public void search(Sender sender, @Arg(value = "words", greedy = true) String words) {
         scheduler.async(() -> view.lines(Optional.empty(), Optional.of(words), 1)
                 .forEach(line -> replies.send(sender.bukkit(), line)));
     }
 
-    @FromConfig(value = "audit", fallbackName = "audit", description = "What staff did")
+    @FromConfig(value = "audit", fallbackName = "audit", description = "Read what staff did")
     @Permission(Permissions.AUDIT)
     public void audit(Sender sender, @Arg(value = "page", optional = true, def = "1", min = 1) int page) {
         scheduler.async(

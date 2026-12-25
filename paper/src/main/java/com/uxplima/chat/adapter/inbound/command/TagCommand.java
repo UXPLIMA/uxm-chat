@@ -26,7 +26,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 import com.uxplima.uxmlib.text.Text;
 
-@FromConfig(value = TagCommand.KEY, fallbackName = "tag", description = "The tag in front of your name")
+@FromConfig(value = TagCommand.KEY, fallbackName = "tag", description = "Open the tag menu")
 public final class TagCommand {
 
     public static final String KEY = "tag";
@@ -65,7 +65,7 @@ public final class TagCommand {
         menu.accept(sender.player().orElseThrow());
     }
 
-    @FromConfig(value = "list", fallbackName = "list", description = "Every tag you can see")
+    @FromConfig(value = "list", fallbackName = "list", description = "List the tags you can see")
     @Permission(Permissions.TAG)
     @PlayerOnly
     public void list(Sender sender) {
@@ -79,7 +79,7 @@ public final class TagCommand {
         }
     }
 
-    @FromConfig(value = "wear", fallbackName = "wear", description = "Wear a tag you hold")
+    @FromConfig(value = "wear", fallbackName = "wear", description = "Wear one of your tags")
     @Permission(Permissions.TAG)
     @PlayerOnly
     public void wear(
@@ -115,7 +115,7 @@ public final class TagCommand {
         replies.send(me, tags.favourite(players.of(me), tag));
     }
 
-    @FromConfig(value = "search", fallbackName = "search", description = "Find a tag by its name")
+    @FromConfig(value = "search", fallbackName = "search", description = "Search for a tag by name")
     @Permission(Permissions.TAG)
     @PlayerOnly
     public void search(Sender sender, @Arg(value = "text", greedy = true) String text) {
@@ -135,7 +135,7 @@ public final class TagCommand {
         found.forEach(tag -> send(me, chatter, tag));
     }
 
-    @FromConfig(value = "make", fallbackName = "make", description = "Make a tag of your own")
+    @FromConfig(value = "make", fallbackName = "make", description = "Make your own tag")
     @Permission(Tags.MAKE)
     @PlayerOnly
     public void make(Sender sender, @Arg(value = "text", greedy = true) String text) {
@@ -144,7 +144,7 @@ public final class TagCommand {
         scheduler.async(() -> replies.send(me, tags.make(chatter, text)));
     }
 
-    @FromConfig(value = "pending", fallbackName = "pending", description = "Tags that wait for approval")
+    @FromConfig(value = "pending", fallbackName = "pending", description = "List the tags waiting for approval")
     @Permission(Tags.STAFF)
     public void pending(Sender sender) {
         replies.messages().send(sender.bukkit(), CosmeticKeys.TAG_PENDING_HEADER);
@@ -171,7 +171,7 @@ public final class TagCommand {
         scheduler.async(() -> replies.send(sender.bukkit(), tags.review(tag, true)));
     }
 
-    @FromConfig(value = "deny", fallbackName = "deny", description = "Turn down a player's tag")
+    @FromConfig(value = "deny", fallbackName = "deny", description = "Reject a player's tag")
     @Permission(Tags.STAFF)
     public void deny(Sender sender, @Arg("tag") String tag) {
         scheduler.async(() -> replies.send(sender.bukkit(), tags.review(tag, false)));
