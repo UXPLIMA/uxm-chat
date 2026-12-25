@@ -12,6 +12,7 @@ dependencies {
     implementation(uxm.uxmlib.network)
     implementation(uxm.uxmlib.redis)
     implementation(libs.lettuce)
+    implementation(libs.bstats.velocity)
     compileOnly(libs.velocity.api)
     compileOnly(uxm.configurate.hocon)
     annotationProcessor(libs.velocity.api)
@@ -38,6 +39,7 @@ tasks.shadowJar {
     archiveBaseName = "uxmChat-Velocity"
     archiveClassifier = ""
     relocate("com.uxplima.uxmlib", "com.uxplima.chat.velocity.lib.uxmlib")
+    relocate("org.bstats", "com.uxplima.chat.velocity.lib.bstats")
     relocate("io.lettuce", "com.uxplima.chat.velocity.lib.lettuce")
     relocate("io.netty", "com.uxplima.chat.velocity.lib.netty")
     relocate("reactor", "com.uxplima.chat.velocity.lib.reactor")
