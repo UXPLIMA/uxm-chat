@@ -15,7 +15,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 
-@FromConfig(value = MailCommand.KEY, fallbackName = "mail", description = "Letters to and from players")
+@FromConfig(value = MailCommand.KEY, fallbackName = "mail", description = "Open your mail")
 public final class MailCommand {
 
     public static final String KEY = "mail";
@@ -39,7 +39,7 @@ public final class MailCommand {
         read(sender, 1);
     }
 
-    @FromConfig(value = "read", fallbackName = "read", description = "Read your letters")
+    @FromConfig(value = "read", fallbackName = "read", description = "Read your mail")
     @Permission(Permissions.MAIL)
     @PlayerOnly
     public void read(Sender sender, @Arg(value = "page", optional = true, def = "1", min = 1) int page) {
@@ -48,7 +48,7 @@ public final class MailCommand {
         scheduler.async(() -> mail.read(chatter, page).forEach(line -> replies.send(me, line)));
     }
 
-    @FromConfig(value = "send", fallbackName = "send", description = "Leave a letter for a player")
+    @FromConfig(value = "send", fallbackName = "send", description = "Send mail to a player")
     @Permission(Permissions.MAIL_SEND)
     @PlayerOnly
     public void send(
@@ -60,7 +60,7 @@ public final class MailCommand {
         scheduler.async(() -> replies.send(me, mail.send(chatter, to, text)));
     }
 
-    @FromConfig(value = "clear", fallbackName = "clear", description = "Throw away every letter")
+    @FromConfig(value = "clear", fallbackName = "clear", description = "Delete all your mail")
     @Permission(Permissions.MAIL)
     @PlayerOnly
     public void clear(Sender sender) {

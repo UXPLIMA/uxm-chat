@@ -26,7 +26,7 @@ import com.uxplima.uxmlib.text.Text;
 @FromConfig(
         value = ChannelCommand.KEY,
         fallbackName = "channel",
-        description = "Choose where you speak and what you hear")
+        description = "Choose the channels you speak in and hear")
 public final class ChannelCommand {
 
     public static final String KEY = "channel";
@@ -65,7 +65,7 @@ public final class ChannelCommand {
         replies.send(sender.bukkit(), channels.switchTo(me(sender), channel));
     }
 
-    @FromConfig(value = "join", fallbackName = "join", description = "Hear a channel")
+    @FromConfig(value = "join", fallbackName = "join", description = "Start hearing a channel")
     @Permission(Permissions.CHANNEL_USE)
     @PlayerOnly
     public void join(Sender sender, @Arg("channel") @SuggestUsing(CHANNELS) String channel) {
@@ -79,7 +79,7 @@ public final class ChannelCommand {
         replies.send(sender.bukkit(), channels.leave(me(sender), channel));
     }
 
-    @FromConfig(value = "list", fallbackName = "list", description = "Every channel you may hear")
+    @FromConfig(value = "list", fallbackName = "list", description = "List the channels you can hear")
     @Permission(Permissions.CHANNEL_USE)
     @PlayerOnly
     public void list(Sender sender) {
@@ -98,7 +98,7 @@ public final class ChannelCommand {
         }
     }
 
-    @FromConfig(value = "info", fallbackName = "info", description = "What a channel is")
+    @FromConfig(value = "info", fallbackName = "info", description = "Show a channel's details")
     @Permission(Permissions.CHANNEL_USE)
     public void info(Sender sender, @Arg("channel") @SuggestUsing(CHANNELS) String name) {
         Optional<Channel> found = channels.find(name);
@@ -139,7 +139,7 @@ public final class ChannelCommand {
     @FromConfig(
             value = "slowmode",
             fallbackName = "slowmode",
-            description = "Set the pause between two lines of one player")
+            description = "Set how long a player waits between two lines")
     @Permission(Permissions.CHANNEL_SLOWMODE)
     public void slowmode(
             Sender sender,
@@ -162,7 +162,7 @@ public final class ChannelCommand {
         replies.send(sender.bukkit(), channels.force(target.get(), channel));
     }
 
-    @FromConfig(value = "kick", fallbackName = "kick", description = "Take a player out of a channel")
+    @FromConfig(value = "kick", fallbackName = "kick", description = "Remove a player from a channel")
     @Permission(Permissions.CHANNEL_KICK)
     public void kick(
             Sender sender,

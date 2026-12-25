@@ -39,7 +39,7 @@ public final class ChatGameCommand {
         this.scheduler = Objects.requireNonNull(scheduler, "scheduler");
     }
 
-    @FromConfig(value = "top", fallbackName = "top", description = "Who won the most")
+    @FromConfig(value = "top", fallbackName = "top", description = "See who won the most games")
     @Permission(Permissions.CHATGAME)
     public void top(Sender sender) {
         scheduler.async(() -> {
@@ -63,7 +63,7 @@ public final class ChatGameCommand {
         });
     }
 
-    @FromConfig(value = "answer", fallbackName = "answer", description = "Answer a reaction round")
+    @FromConfig(value = "answer", fallbackName = "answer", description = "Answer a reaction game")
     @Permission(Permissions.CHATGAME)
     @PlayerOnly
     public void answer(Sender sender, @Arg("token") String token) {
@@ -71,7 +71,7 @@ public final class ChatGameCommand {
         games.answer(players.of(me), token).ifPresent(reply -> replies.send(me, reply));
     }
 
-    @FromConfig(value = "start", fallbackName = "start", description = "Start a round now")
+    @FromConfig(value = "start", fallbackName = "start", description = "Start a game now")
     @Permission(Permissions.CHATGAME_START)
     public void start(Sender sender, @Arg("kind") @SuggestUsing(KINDS) String kind) {
         GameKind chosen;

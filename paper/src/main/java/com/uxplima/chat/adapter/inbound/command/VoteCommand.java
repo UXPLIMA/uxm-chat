@@ -14,7 +14,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 
-@FromConfig(value = VoteCommand.KEY, fallbackName = "vote", description = "Answer the running poll")
+@FromConfig(value = VoteCommand.KEY, fallbackName = "vote", description = "Vote in the running poll")
 public final class VoteCommand {
 
     public static final String KEY = "vote";

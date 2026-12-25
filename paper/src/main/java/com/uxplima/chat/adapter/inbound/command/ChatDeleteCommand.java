@@ -12,7 +12,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.FromConfig;
 import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 
-@FromConfig(value = ChatDeleteCommand.KEY, fallbackName = "chatdelete", description = "Remove a line")
+@FromConfig(value = ChatDeleteCommand.KEY, fallbackName = "chatdelete", description = "Delete a chat message")
 public final class ChatDeleteCommand {
 
     public static final String KEY = "chatdelete";

@@ -11,7 +11,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 
-@FromConfig(value = UnmuteCommand.KEY, fallbackName = "unmute", description = "Let a player talk again")
+@FromConfig(value = UnmuteCommand.KEY, fallbackName = "unmute", description = "Unmute a player")
 public final class UnmuteCommand {
 
     public static final String KEY = "unmute";

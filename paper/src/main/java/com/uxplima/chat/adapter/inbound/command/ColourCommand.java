@@ -25,7 +25,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.text.Text;
 
-@FromConfig(value = ColourCommand.KEY, fallbackName = "chatcolor", description = "The colour of your words")
+@FromConfig(value = ColourCommand.KEY, fallbackName = "chatcolor", description = "Choose the colour of your chat")
 public final class ColourCommand {
 
     public static final String KEY = "chatcolor";
@@ -51,7 +51,7 @@ public final class ColourCommand {
         menu.accept(sender.player().orElseThrow());
     }
 
-    @FromConfig(value = "set", fallbackName = "set", description = "Pick a colour")
+    @FromConfig(value = "set", fallbackName = "set", description = "Pick a chat colour")
     @Permission(Permissions.COLOUR)
     @PlayerOnly
     public void set(Sender sender, @Arg("colour") @SuggestUsing(COLOURS) String colour) {
@@ -59,7 +59,7 @@ public final class ColourCommand {
         replies.send(me, colours.choose(players.of(me), colour));
     }
 
-    @FromConfig(value = "style", fallbackName = "style", description = "Turn a style on or off")
+    @FromConfig(value = "style", fallbackName = "style", description = "Turn a text style on or off")
     @Permission(Permissions.COLOUR)
     @PlayerOnly
     public void style(Sender sender, @Arg("style") @SuggestUsing(STYLES) String style) {
@@ -74,7 +74,7 @@ public final class ColourCommand {
         replies.send(me, colours.flip(players.of(me), modifier));
     }
 
-    @FromConfig(value = "clear", fallbackName = "clear", description = "Plain words again")
+    @FromConfig(value = "clear", fallbackName = "clear", description = "Remove your chat colour and styles")
     @Permission(Permissions.COLOUR)
     @PlayerOnly
     public void clear(Sender sender) {
@@ -82,7 +82,7 @@ public final class ColourCommand {
         replies.send(me, colours.clear(players.of(me)));
     }
 
-    @FromConfig(value = "list", fallbackName = "list", description = "The colours you may pick")
+    @FromConfig(value = "list", fallbackName = "list", description = "List the colours you can pick")
     @Permission(Permissions.COLOUR)
     @PlayerOnly
     public void list(Sender sender) {

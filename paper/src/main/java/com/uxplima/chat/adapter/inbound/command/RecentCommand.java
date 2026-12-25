@@ -12,7 +12,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 
-@FromConfig(value = RecentCommand.KEY, fallbackName = "recent", description = "The last lines said to you")
+@FromConfig(value = RecentCommand.KEY, fallbackName = "recent", description = "See the last messages sent to you")
 public final class RecentCommand {
 
     public static final String KEY = "recent";

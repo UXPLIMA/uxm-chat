@@ -15,7 +15,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 
-@FromConfig(value = MeCommand.KEY, fallbackName = "me", description = "Describe what you do")
+@FromConfig(value = MeCommand.KEY, fallbackName = "me", description = "Describe what you are doing")
 public final class MeCommand {
 
     public static final String KEY = "me";

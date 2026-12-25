@@ -15,7 +15,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 
-@FromConfig(value = UnignoreCommand.KEY, fallbackName = "unignore", description = "Hear a player again")
+@FromConfig(value = UnignoreCommand.KEY, fallbackName = "unignore", description = "Stop ignoring a player")
 public final class UnignoreCommand {
 
     public static final String KEY = "unignore";

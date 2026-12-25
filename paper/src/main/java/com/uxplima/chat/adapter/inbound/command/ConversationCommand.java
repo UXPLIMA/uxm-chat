@@ -18,7 +18,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 @FromConfig(
         value = ConversationCommand.KEY,
         fallbackName = "conversation",
-        description = "Talk to one player with every line you type")
+        description = "Send every line you type to one player")
 public final class ConversationCommand {
 
     public static final String KEY = "conversation";

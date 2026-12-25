@@ -26,7 +26,7 @@ import com.uxplima.uxmlib.text.language.LanguageNames;
 import com.uxplima.uxmlib.text.language.LanguageSettings;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = ChatCommand.KEY, fallbackName = "chat", description = "Your chat: settings and language")
+@FromConfig(value = ChatCommand.KEY, fallbackName = "chat", description = "Open your chat settings")
 public final class ChatCommand {
 
     public static final String KEY = "chat";
@@ -54,20 +54,14 @@ public final class ChatCommand {
         openSettings.accept(player(sender));
     }
 
-    @FromConfig(
-            value = "settings",
-            fallbackName = "settings",
-            description = "Turn parts of the chat on and off for yourself")
+    @FromConfig(value = "settings", fallbackName = "settings", description = "Choose which parts of the chat you see")
     @Permission(Permissions.SETTINGS)
     @PlayerOnly
     public void settings(Sender sender) {
         openSettings.accept(player(sender));
     }
 
-    @FromConfig(
-            value = "lang",
-            fallbackName = "lang",
-            description = "Say what language this player reads, and what else this server has")
+    @FromConfig(value = "lang", fallbackName = "lang", description = "Show your language and the ones you can pick")
     @Permission(Permissions.LANGUAGE)
     @PlayerOnly
     public void language(Sender sender) {
@@ -79,10 +73,7 @@ public final class ChatCommand {
         messages.send(player, Keys.LANGUAGE_CHOICES, Text.component("languages", availableLanguages(player)));
     }
 
-    @FromConfig(
-            value = "lang-set",
-            fallbackName = "lang set",
-            description = "Read this plugin in one language, whatever the client is set to")
+    @FromConfig(value = "lang-set", fallbackName = "lang set", description = "Choose the language you read")
     @Permission(Permissions.LANGUAGE)
     @PlayerOnly
     public void setLanguage(Sender sender, @Arg("language") @SuggestUsing(LanguageSuggestions.KEY) String language) {
@@ -108,10 +99,7 @@ public final class ChatCommand {
         messages.send(player, Keys.LANGUAGE_CHANGED, Text.placeholder("language", LanguageNames.of(locale)));
     }
 
-    @FromConfig(
-            value = "lang-reset",
-            fallbackName = "lang reset",
-            description = "Follow the client again, as a player who never chose anything does")
+    @FromConfig(value = "lang-reset", fallbackName = "lang reset", description = "Go back to your game's language")
     @Permission(Permissions.LANGUAGE)
     @PlayerOnly
     public void resetLanguage(Sender sender) {

@@ -27,10 +27,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(
-        value = AnnouncementsCommand.KEY,
-        fallbackName = "announcements",
-        description = "List, preview and say announcements")
+@FromConfig(value = AnnouncementsCommand.KEY, fallbackName = "announcements", description = "List the announcements")
 public final class AnnouncementsCommand {
 
     public static final String KEY = "announcements";
@@ -89,7 +86,7 @@ public final class AnnouncementsCommand {
         }
     }
 
-    @FromConfig(value = "preview", fallbackName = "preview", description = "See an announcement as players do")
+    @FromConfig(value = "preview", fallbackName = "preview", description = "Preview an announcement")
     @Permission(Permissions.EDITOR_ANNOUNCEMENTS)
     @PlayerOnly
     public void preview(Sender sender, @Arg("announcement") @SuggestUsing(IDS) String id) {
@@ -102,7 +99,7 @@ public final class AnnouncementsCommand {
         chatters.apply(me).ifPresent(chatter -> announcer.preview(chatter, found.get()));
     }
 
-    @FromConfig(value = "say", fallbackName = "say", description = "Say an announcement now")
+    @FromConfig(value = "say", fallbackName = "say", description = "Send an announcement now")
     @Permission(Permissions.EDITOR_ANNOUNCEMENTS)
     public void say(Sender sender, @Arg("announcement") @SuggestUsing(IDS) String id) {
         Optional<Announcement> found = find(id);

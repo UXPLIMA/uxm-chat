@@ -13,7 +13,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 
-@FromConfig(value = RulesCommand.KEY, fallbackName = "rules", description = "The server rules")
+@FromConfig(value = RulesCommand.KEY, fallbackName = "rules", description = "Read the server rules")
 public final class RulesCommand {
 
     public static final String KEY = "rules";

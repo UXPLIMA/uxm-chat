@@ -10,7 +10,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.FromConfig;
 import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 
-@FromConfig(value = BroadcastCommand.KEY, fallbackName = "broadcast", description = "Say something to everyone")
+@FromConfig(value = BroadcastCommand.KEY, fallbackName = "broadcast", description = "Send a message to everyone")
 public final class BroadcastCommand {
 
     public static final String KEY = "broadcast";

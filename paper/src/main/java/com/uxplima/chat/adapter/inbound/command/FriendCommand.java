@@ -19,7 +19,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 import com.uxplima.uxmlib.text.Text;
 
-@FromConfig(value = FriendCommand.KEY, fallbackName = "friend", description = "Your friends on the network")
+@FromConfig(value = FriendCommand.KEY, fallbackName = "friend", description = "Open your friends list")
 public final class FriendCommand {
 
     public static final String KEY = "friend";
@@ -50,7 +50,7 @@ public final class FriendCommand {
         menu.accept(sender.player().orElseThrow());
     }
 
-    @FromConfig(value = "add", fallbackName = "add", description = "Ask a player to be friends")
+    @FromConfig(value = "add", fallbackName = "add", description = "Send a friend request")
     @Permission(Permissions.FRIEND)
     @PlayerOnly
     public void add(Sender sender, @Arg("player") @SuggestUsing(NetworkNames.KEY) String target) {
@@ -77,7 +77,7 @@ public final class FriendCommand {
         scheduler.async(() -> replies.send(me, friends.deny(chatter, from)));
     }
 
-    @FromConfig(value = "remove", fallbackName = "remove", description = "Stop being friends")
+    @FromConfig(value = "remove", fallbackName = "remove", description = "Remove a friend")
     @Permission(Permissions.FRIEND)
     @PlayerOnly
     public void remove(Sender sender, @Arg("player") String friend) {
@@ -95,7 +95,7 @@ public final class FriendCommand {
         scheduler.async(() -> replies.send(me, friends.favourite(chatter, friend)));
     }
 
-    @FromConfig(value = "list", fallbackName = "list", description = "Your friends and where they are")
+    @FromConfig(value = "list", fallbackName = "list", description = "See your friends and where they are")
     @Permission(Permissions.FRIEND)
     @PlayerOnly
     public void list(Sender sender) {
@@ -123,7 +123,7 @@ public final class FriendCommand {
         });
     }
 
-    @FromConfig(value = "requests", fallbackName = "requests", description = "Who asked to be your friend")
+    @FromConfig(value = "requests", fallbackName = "requests", description = "See who asked to be your friend")
     @Permission(Permissions.FRIEND)
     @PlayerOnly
     public void requests(Sender sender) {
