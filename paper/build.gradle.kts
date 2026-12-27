@@ -33,7 +33,7 @@ dependencies {
     compileOnly(libs.luckperms.api)
     compileOnly(uxm.placeholderapi)
     compileOnly(libs.floodgate.api)
-    compileOnly(libs.lettuce)
+    implementation(libs.lettuce)
     compileOnly(libs.netty.transport)
 
     testImplementation(uxm.uxmlib.storage.testing)
@@ -42,7 +42,16 @@ dependencies {
 tasks.shadowJar {
     archiveBaseName = "uxmChat"
     manifest { attributes("paperweight-mappings-namespace" to "mojang") }
-    dependencies { exclude(dependency("org.xerial:sqlite-jdbc:.*")) }
+    relocate("io.lettuce", "com.uxplima.chat.libs.lettuce")
+    relocate("io.netty.resolver.dns", "com.uxplima.chat.libs.netty.resolver.dns")
+    relocate("io.netty.handler.codec.dns", "com.uxplima.chat.libs.netty.handler.codec.dns")
+    relocate("redis.clients.authentication", "com.uxplima.chat.libs.redisauth")
+    relocate("rebindAddress", "com.uxplima.chat.libs.rebindAddress")
+    dependencies {
+        exclude(dependency("io.netty:netty-(?!resolver-dns|codec-dns).*:.*"))
+        exclude(dependency("io.projectreactor:.*:.*"))
+        exclude(dependency("org.reactivestreams:.*:.*"))
+    }
 }
 
 tasks.withType<JavaCompile>().configureEach { options.compilerArgs.add("-Xlint:-classfile") }

@@ -11,7 +11,7 @@ import org.eclipse.aether.repository.RemoteRepository;
 
 public final class ChatLoader implements PluginLoader {
 
-    private static final String LETTUCE = "io.lettuce:lettuce-core:7.6.0.RELEASE";
+    private static final String REACTOR = "io.projectreactor:reactor-core:3.6.6";
 
     @Override
     public void classloader(PluginClasspathBuilder classpath) {
@@ -22,7 +22,7 @@ public final class ChatLoader implements PluginLoader {
         for (String driver : StorageDrivers.coordinates()) {
             resolver.addDependency(new Dependency(new DefaultArtifact(driver), null));
         }
-        resolver.addDependency(new Dependency(new DefaultArtifact(LETTUCE), null));
+        resolver.addDependency(new Dependency(new DefaultArtifact(REACTOR), null));
         classpath.addLibrary(resolver);
     }
 }
